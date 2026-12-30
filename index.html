@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pattern Programs</title>
+</head>
+<body>
+
+    <h2>Task 1: Square of Asterisks</h2>
+    <pre id="square"></pre>
+
+    <h2>Task 2: Right-Angled Triangle</h2>
+    <pre id="triangle"></pre>
+
+    <h2>Task 3: Inverted Triangle</h2>
+    <pre id="inverted"></pre>
+
+    <h2>Task 4: Pyramid</h2>
+    <pre id="pyramid"></pre>
+
+    <h2>Task 5: Diamond</h2>
+    <pre id="diamond"></pre>
+
+    <h2>Task 6: Number Pyramid</h2>
+    <pre id="number"></pre>
+
+    <h2>Task 7: Pascal's Triangle</h2>
+    <pre id="pascal"></pre>
+
+    <h2>Task 8: Hollow Square</h2>
+    <pre id="hollow"></pre>
+
+    <h2>Task 9: Hourglass Pattern</h2>
+    <pre id="hourglass"></pre>
+
+    <h2>Task 10: Zig-Zag Pattern</h2>
+    <pre id="zigzag"></pre>
+
+
+<script>
+
+// Task 1: Square
+function printSquare(n) {
+    let result = "";
+
+    for (let i = 1; i <= n; i++) {
+        for (let j = 1; j <= n; j++) {
+            result += "* ";
+        }
+        result += "\n";
+    }
+
+    document.getElementById("square").textContent = result;
+}
+
+
+// Task 2: Right-Angled Triangle
+function printTriangle(n) {
+    let result = "";
+
+    for (let i = 1; i <= n; i++) {
+        for (let j = 1; j <= i; j++) {
+            result += "* ";
+        }
+        result += "\n";
+    }
+
+    document.getElementById("triangle").textContent = result;
+}
+
+
+// Task 3: Inverted Triangle
+function printInvertedTriangle(n) {
+    let result = "";
+
+    for (let i = n; i >= 1; i--) {
+        for (let j = 1; j <= i; j++) {
+            result += "* ";
+        }
+        result += "\n";
+    }
+
+    document.getElementById("inverted").textContent = result;
+}
+
+
+// Task 4: Pyramid
+function printPyramid(n) {
+    let result = "";
+
+    for (let i = 1; i <= n; i++) {
+        result += " ".repeat(n - i);
+
+        for (let j = 1; j <= 2 * i - 1; j++) {
+            result += "* ";
+        }
+
+        result += "\n";
+    }
+
+    document.getElementById("pyramid").textContent = result;
+}
+
+
+// Task 5: Diamond
+function printDiamond(n) {
+    let result = "";
+
+    for (let i = 1; i <= n; i++) {
+        result += " ".repeat(n - i);
+
+        for (let j = 1; j <= 2 * i - 1; j++) {
+            result += "* ";
+        }
+
+        result += "\n";
+    }
+
+    for (let i = n - 1; i >= 1; i--) {
+        result += " ".repeat(n - i);
+
+        for (let j = 1; j <= 2 * i - 1; j++) {
+            result += "* ";
+        }
+
+        result += "\n";
+    }
+
+    document.getElementById("diamond").textContent = result;
+}
+
+
+// Task 6: Number Pyramid
+function printNumberPyramid(n) {
+    let result = "";
+
+    for (let i = 1; i <= n; i++) {
+        result += " ".repeat(n - i);
+
+        for (let j = 1; j <= 2 * i - 1; j++) {
+            result += i;
+        }
+
+        result += "\n";
+    }
+
+    document.getElementById("number").textContent = result;
+}
+
+
+// Task 7: Pascal's Triangle
+function printPascalsTriangle(n) {
+    let result = "";
+
+    for (let i = 0; i < n; i++) {
+        let value = 1;
+
+        result += " ".repeat(n - i);
+
+        for (let j = 0; j <= i; j++) {
+            result += value + " ";
+            value = value * (i - j) / (j + 1);
+        }
+
+        result += "\n";
+    }
+
+    document.getElementById("pascal").textContent = result;
+}
+
+
+// Task 8: Hollow Square
+function printHollowSquare(n) {
+    let result = "";
+
+    for (let i = 1; i <= n; i++) {
+        for (let j = 1; j <= n; j++) {
+
+            if (i == 1 || i == n || j == 1 || j == n) {
+                result += "* ";
+            } else {
+                result += "  ";
+            }
+        }
+
+        result += "\n";
+    }
+
+    document.getElementById("hollow").textContent = result;
+}
+
+
+// Task 9: Hourglass
+function printHourglass(n) {
+    let result = "";
+
+    for (let i = n; i >= 1; i--) {
+        result += " ".repeat(n - i);
+
+        for (let j = 1; j <= 2 * i - 1; j++) {
+            result += "*";
+        }
+
+        result += "\n";
+    }
+
+    for (let i = 2; i <= n; i++) {
+        result += " ".repeat(n - i);
+
+        for (let j = 1; j <= 2 * i - 1; j++) {
+            result += "*";
+        }
+
+        result += "\n";
+    }
+
+    document.getElementById("hourglass").textContent = result;
+}
+
+
+// Task 10: Zig-Zag
+function printZigZag(n) {
+    let result = "";
+    let columns = 3 * n - 2;
+
+    for (let i = 0; i < n; i++) {
+        for (let j = 0; j < columns; j++) {
+
+            if ((i + j) % 4 == 0 ||
+                (i == 1 && j % 4 == 0)) {
+                result += "* ";
+            } else {
+                result += "  ";
+            }
+        }
+
+        result += "\n";
+    }
+
+    document.getElementById("zigzag").textContent = result;
+}
+
+
+// Calling all functions
+printSquare(5);
+printTriangle(5);
+printInvertedTriangle(5);
+printPyramid(5);
+printDiamond(5);
+printNumberPyramid(4);
+printPascalsTriangle(5);
+printHollowSquare(5);
+printHourglass(4);
+printZigZag(5);
+
+</script>
+
+</body>
+</html>
